@@ -43,7 +43,7 @@
     "lightningcss-cli": "^1.32.0",
     "prettier": "^3.9.10",
     "sass": "^1.107.0",
-    "stylelint": "^17.16.0",
+    "stylelint": "^18.1.0",
     "typescript": "^7.0.2"
   },
   "stylelint": {
