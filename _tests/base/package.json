@@ -10,7 +10,7 @@
     "mobile": "npx vite --host"
   },
   "devDependencies": {
-    "vite": "^8.3.3"
+    "vite": "^8.3.8"
   },
   "allowScripts": {
     "fsevents@2.3.3": true
