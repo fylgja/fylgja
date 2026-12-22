@@ -1,6 +1,6 @@
 {
   "name": "fylgja",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "description": "The modular CSS library. Powered via CSS components",
   "homepage": "https://fylgja.dev/",
   "repository": {
@@ -33,9 +33,9 @@
     "test:skills": "node _tests/skills.js"
   },
   "dependencies": {
-    "@fylgja/base": "^2.2.0",
+    "@fylgja/base": "^2.3.0",
     "@fylgja/tokens": "^2.3.0",
-    "@fylgja/utilities": "^2.2.0"
+    "@fylgja/utilities": "^2.2.1"
   },
   "devDependencies": {
     "@fylgja/css-attr-polyfill": "^1.0.0",

@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## 2.4.0 - 2026-12-22
+
+### [@fylgja/base] 2.3.0
+
+Toggle buttons with `aria-pressed="true"` now get the button active state, without needing `.is-active`. For full details see the [@fylgja/base] changelog.
+
+### [@fylgja/utilities] 2.2.1
+
+Fixes `stack` placing the `::before` and `::after` of its children in the shared grid cell, instead of its own. For full details see the [@fylgja/utilities] changelog.
+
 ## 2.3.0 - 2026-10-31
 
 ### Changed
