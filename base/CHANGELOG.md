@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## 2.3.0 - 2026-12-22
+
 ### Added
 
 - Toggle buttons with `aria-pressed="true"` now get the button active state, so they no longer need `.is-active` next to the attribute.
