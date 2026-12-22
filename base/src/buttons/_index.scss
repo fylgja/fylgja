@@ -7,7 +7,7 @@
 $selectors: ":where(button, [type=button], [type=submit], [type=reset]), .btn" !default;
 
 $disabled-selectors: ":disabled, .is-disabled, [aria-disabled=true]" !default;
-$active-selectors: ":active, .is-active, [aria-current=page], [aria-current=true], [aria-selected=true], :where(:has(input:checked))" !default;
+$active-selectors: ":active, .is-active, [aria-current=page], [aria-current=true], [aria-selected=true], [aria-pressed=true], :where(:has(input:checked))" !default;
 $use-input-file: true !default;
 $wrapper: "is" !default;
 
