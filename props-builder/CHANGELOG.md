@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## 2.3.1 - 2026-12-22
+
 ### Fixed
 
 - A selector as `mediaDark`, such as `:root[data-theme="dark"]` or `.dark`, now holds the dark mode props itself. Before, the base selector was nested inside it, so the props only applied to descendants and never matched.
