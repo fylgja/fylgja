@@ -17,7 +17,7 @@ const toScssVar = (token) => {
  * @param {Object} props - The input object with CSS properties.
  * @param {Object} options - The options for generating tokens.
  * @param {string} options.selector - The CSS selector (default: ":root").
- * @param {string} options.mediaDark - Media query for dark mode (default: "@media (prefers-color-scheme: dark)").
+ * @param {string} options.mediaDark - At-rule or selector for dark mode (default: "@media (prefers-color-scheme: dark)").
  * @param {string} options.varSyntax - The syntax for variables, e.g. "--" for CSS variables or "$" for SCSS (default: "--").
  * @returns {string} The generated CSS/SCSS styles as a string.
  */
@@ -33,6 +33,7 @@ const toStyleTokens = (
 	const flatProps = flattenObj(props);
 	const isScss = varSyntax === "$";
 	const isTw4 = selector === "@theme";
+	const isDarkSelector = !mediaDark.trim().startsWith("@");
 
 	let styles = "";
 	let stylesDark = "";
@@ -84,11 +85,24 @@ const toStyleTokens = (
 		}
 
 		if (isDarkMode) {
-			stylesDark += `${indent}${indent}${varName}: ${value};\n`;
+			stylesDark += `${indent}${varName}: ${value};\n`;
 		} else {
 			styles += `${indent}${varName}: ${value};\n`;
 		}
 	});
+
+	/**
+	 * Wraps the dark mode props in `mediaDark`.
+	 * A selector holds the props itself, since nesting `scope` in it would only match descendants.
+	 *
+	 * @param {string} scope - Selector the props belong to inside an at-rule.
+	 * @returns {string} The dark mode block.
+	 */
+	const wrapDark = (scope) => {
+		if (isDarkSelector) return `${mediaDark} {\n${stylesDark}}`;
+
+		return `${mediaDark} {\n\t${scope} {\n${stylesDark.replace(/^(?=.)/gm, "\t")}\t}\n}`;
+	};
 
 	if (isScss) {
 		result = styles;
@@ -102,14 +116,10 @@ const toStyleTokens = (
 			result += `\n}\n`;
 		}
 
-		result += stylesDark
-			? `\n${mediaDark} {\n\t:root {\n${stylesDark}\t}\n}`
-			: "";
+		result += stylesDark ? `\n${wrapDark(":root")}` : "";
 	} else {
 		result = styles ? `${selector} {\n${styles}}\n` : "";
-		result += stylesDark
-			? `\n${mediaDark} {\n\t${selector} {\n${stylesDark}\t}\n}`
-			: "";
+		result += stylesDark ? `\n${wrapDark(selector)}` : "";
 		result += appendedMeta ? `\n${appendedMeta}` : "";
 	}
 

@@ -4,6 +4,7 @@
 import { test, describe } from "node:test";
 import assert from "node:assert/strict";
 import { propsBuilder } from "../index.js";
+import toStyleTokens from "../src/to-style.js";
 import { props, propsKeys, designTokens } from "./fixtures.js";
 
 const build = (input, filename, options) =>
@@ -305,6 +306,32 @@ describe("custom CSS selectors", () => {
 		assert.ok(
 			css.includes("@media (prefers-color-scheme: dark) {\n\t:root {\n\t\t--shadow-color: hsl(220 40% 2%);"),
 			"dark mode props should stay scoped to :root, not the @theme selector"
+		);
+	});
+});
+
+describe("dark mode selector", () => {
+	const darkProps = { surface: { 0: "#000", "@media:dark-0": "#fff" } };
+	const mediaDark = ':root[data-theme="dark"]';
+
+	test("puts the dark props straight in a selector, for Tailwind v4 @theme", () => {
+		assert.equal(
+			toStyleTokens(darkProps, { selector: "@theme", mediaDark }),
+			'@theme {\n\t--surface-0: #000;\n\n}\n\n:root[data-theme="dark"] {\n\t--surface-0: #fff;\n}'
+		);
+	});
+
+	test("puts the dark props straight in a selector, for a custom selector", () => {
+		assert.equal(
+			toStyleTokens(darkProps, { selector: ".theme", mediaDark: ".theme.dark" }),
+			".theme {\n\t--surface-0: #000;\n}\n\n.theme.dark {\n\t--surface-0: #fff;\n}"
+		);
+	});
+
+	test("keeps nesting the selector inside an at-rule", () => {
+		assert.equal(
+			toStyleTokens(darkProps, { selector: ".theme", mediaDark: "@media (prefers-color-scheme: dark)" }),
+			".theme {\n\t--surface-0: #000;\n}\n\n@media (prefers-color-scheme: dark) {\n\t.theme {\n\t\t--surface-0: #fff;\n\t}\n}"
 		);
 	});
 });
