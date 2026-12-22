@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+### Fixed
+
+- Fixed an issue where dialogs and popovers were not centered when used inside a Card.
+
 ## 2.0.3 - 2026-10-31
 
 ### Changed
