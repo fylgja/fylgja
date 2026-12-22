@@ -38,11 +38,11 @@ $shadow: none !default;
 	padding-block: var(--card-padding, var(--card-py, #{$padding-block}));
 	padding-inline: var(--card-padding, var(--card-px, #{$padding-inline}));
 
-	> :first-child {
+	> :first-child:not(dialog, [popover]) {
 		margin-block-start: 0;
 	}
 
-	> :last-child {
+	> :last-child:not(dialog, [popover]) {
 		margin-block-end: 0;
 	}
 }
