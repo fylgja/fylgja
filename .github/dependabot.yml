@@ -4,9 +4,13 @@ updates:
     directory: "/"
     schedule:
       interval: "monthly"
+    versioning-strategy: increase
     allow:
       - dependency-type: "direct"
     open-pull-requests-limit: 20
+    ignore:
+      - dependency-name: "sass"
+      - dependency-name: "stylelint"
     cooldown:
       default-days: 7
       exclude:
@@ -26,30 +30,18 @@ updates:
           - "patch"
 
   - package-ecosystem: "npm"
-    directory: "/_tests/base"
+    directories:
+      - "/_tests/base"
+      - "/_tests/components"
     schedule:
       interval: "monthly"
+    versioning-strategy: increase
     allow:
       - dependency-type: "direct"
     cooldown:
       default-days: 7
     groups:
-      dev-deps:
-        dependency-type: "development"
-        update-types:
-          - "minor"
-          - "patch"
-
-  - package-ecosystem: "npm"
-    directory: "/_tests/components"
-    schedule:
-      interval: "monthly"
-    allow:
-      - dependency-type: "direct"
-    cooldown:
-      default-days: 7
-    groups:
-      dev-deps:
+      test-deps:
         dependency-type: "development"
         update-types:
           - "minor"
