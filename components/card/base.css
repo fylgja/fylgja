@@ -21,11 +21,11 @@
 }
 :is(.card-content,
 .card > :where(figcaption),
-.card:where(:not(img, video, iframe, figure, picture, :has(.card-content)))) > :first-child {
+.card:where(:not(img, video, iframe, figure, picture, :has(.card-content)))) > :first-child:where(:not(dialog, [popover])) {
   margin-block-start: 0;
 }
 :is(.card-content,
 .card > :where(figcaption),
-.card:where(:not(img, video, iframe, figure, picture, :has(.card-content)))) > :last-child {
+.card:where(:not(img, video, iframe, figure, picture, :has(.card-content)))) > :last-child:where(:not(dialog, [popover])) {
   margin-block-end: 0;
 }
