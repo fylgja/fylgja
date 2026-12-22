@@ -40,11 +40,11 @@
   "devDependencies": {
     "@fylgja/css-attr-polyfill": "^1.0.0",
     "@fylgja/stylelint-config": "^8.0.1",
-    "lightningcss-cli": "^1.32.0",
-    "prettier": "^3.9.10",
-    "sass": "^1.107.0",
+    "lightningcss-cli": "^1.33.0",
+    "prettier": "^3.10.3",
+    "sass": "^1.109.0",
     "stylelint": "^17.16.0",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   },
   "stylelint": {
     "extends": "@fylgja/stylelint-config",
